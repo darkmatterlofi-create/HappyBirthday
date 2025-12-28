@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Prachi!</title>
+<style>
+    body { margin: 0; background: black; overflow: hidden; font-family: Arial, sans-serif; color: white; }
+    canvas { display: block; }
+
+    /* START SCREEN */
+    #start-screen {
+        position: absolute; width: 100%; height: 100%;
+        display: flex; justify-content: center; align-items: center;
+        z-index: 10; cursor: pointer; text-align: center;
+    }
+    .heart-btn { font-size: 80px; color: #ffb6c1; margin-bottom: 15px; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1);} }
+    .click-me { font-size: 18px; color: #ffb6c1; font-weight: bold; margin-bottom: 5px; }
+    .queen { font-size: 22px; color: #ffb6c1; letter-spacing: 2px; border-bottom: 1.5px solid #ffb6c1; padding-bottom: 5px; }
+
+    /* MESSAGE SECTION */
+    #message-box {
+        position: absolute; left: 5%; top: 10%; width: 40%;
+        z-index: 1000; font-size: 20px; line-height: 2; color: white;
+    }
+    .msg-line { opacity: 0; transition: opacity 1.5s; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<div id="start-screen" onclick="startAll()">
+    <div>
+        <div class="heart-btn">❤️</div>
+        <div class="click-me">Click Me :)</div>
+        <div class="queen">Birthday Queen !</div>
+    </div>
+</div>
+
+<div id="message-box">
+    <div class="msg-line" id="l1">Hey you..🫵</div>
+    <div class="msg-line" id="l2">Happy Birthday prachi❣️</div>
+    <div class="msg-line" id="l3">May God bless you.</div>
+    <div class="msg-line" id="l4">And give u many happiness.🎁</div>
+    <div class="msg-line" id="l5">Just saying you're pretty.🤌</div>
+    <div class="msg-line" id="l6">Sending good vibes and maybe a Wink..</div>
+    <div class="msg-line" id="l7">Hope u have a great day today.👋</div>
+</div>
+
+<canvas id="treeCanvas"></canvas>
+
+<!-- 🔊 AUDIO LINK -->
+<audio id="bgMusic">
+    <source src="https://files.catbox.moe/g1aw1p.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const canvas = document.getElementById('treeCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function startAll(){
+    document.getElementById("start-screen").style.display="none";
+    document.getElementById("bgMusic").play();   // MUSIC NOW WORKS 🎶
+
+    growTree(canvas.width*0.68, canvas.height*0.95, -90, 11, 120);
+
+    const lines=['l1','l2','l3','l4','l5','l6','l7'];
+    lines.forEach((id,i)=>{
+        setTimeout(()=>{ document.getElementById(id).style.opacity='1'; }, (i+1)*2500);
+    });
+}
+
+function growTree(x,y,angle,depth,len){
+    if(depth===0){
+        for(let i=0;i<3;i++) drawHeart(x+(Math.random()-0.5)*10, y+(Math.random()-0.5)*10);
+        return;
+    }
+    const x2=x+Math.cos(angle*Math.PI/180)*len;
+    const y2=y+Math.sin(angle*Math.PI/180)*len;
+
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.lineTo(x2,y2);
+    ctx.strokeStyle='#ffb6c1';
+    ctx.lineWidth=depth*0.8;
+    ctx.stroke();
+
+    setTimeout(()=>{
+        growTree(x2,y2,angle-22,depth-1,len*0.78);
+        growTree(x2,y2,angle+22,depth-1,len*0.78);
+    },350);
+}
+
+function drawHeart(x,y){
+    const colors=['#ff6666','#ffcc66','#ff9933','#ff6699','#ffcc33'];
+    ctx.fillStyle=colors[Math.floor(Math.random()*colors.length)];
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.bezierCurveTo(x,y-4,x-8,y-4,x-8,y);
+    ctx.bezierCurveTo(x-8,y+4,x,y+7,x,y+10);
+    ctx.bezierCurveTo(x,y+7,x+8,y+4,x+8,y);
+    ctx.bezierCurveTo(x+8,y-4,x,y-4,x,y);
+    ctx.fill();
+}
+
+window.addEventListener("resize",()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+</script>
+</body>
+</html>
